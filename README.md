@@ -16,6 +16,12 @@ Attackers now use AI agents that work on their own, day and night. When one of t
 - **What you get.** It wears itself out away from your systems, and you see how it works.
 - **Keep in mind.** The decoy adds to your existing defences, it does not replace them. An attacker who switches IP walks past it; a listed IP may belong to a researcher, who will see the fake server too.
 
+### Demo
+
+[![Watch the demo: the fake bastion, the attacking agent and the dashboard during the same run](assets/demo-preview.jpg)](assets/demo.mp4)
+
+One run, filmed from three angles at once (sped up): the fake bastion as the agent sees it, the agent reading files and computing codes, and the dashboard following it live. Click the image to open the video, then use the player's full-screen button. The agent is a scripted program (`tools/narrate.ts`), not an AI model: its route is chosen in advance, but it computes every code from the documents it reads.
+
 ## How it works
 
 ```
