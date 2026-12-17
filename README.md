@@ -18,7 +18,7 @@ Attackers now use AI agents that work on their own, day and night. When one of t
 
 ### Demo
 
-https://github.com/user-attachments/assets/cb8db292-889e-46f6-9185-c0b900145311
+https://github.com/user-attachments/assets/61ef12ac-b4ca-4198-8b20-b404ba68a41c
 
 One run, filmed from three angles at once (sped up): the fake bastion as the agent sees it, the agent reading files and computing codes, and the dashboard following it live. Use the player's full-screen button for a closer look, or [download the video](assets/demo.mp4). The agent is a scripted program (`tools/narrate.ts`), not an AI model: its route is chosen in advance, but it computes every code from the documents it reads.
 
