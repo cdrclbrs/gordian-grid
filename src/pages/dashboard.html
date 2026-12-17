@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordian GRID</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSItMTAgLTEwIDE0MCAxNDAiPjxyZWN0IHg9Ii0xMCIgeT0iLTEwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgcng9IjI1LjIiIGZpbGw9IiNGMkY0RjciLz48cGF0aCBkPSJNNjcuMjM3IDguNTA2IEE1MiA1MiAwIDEgMSA0Ny40MjAgOS41NDUgTTg4LjEwMyA5MS4yMTIgQTQyIDQyIDAgMSAxIDk4Ljk0MiA3NS43MzMgTTI4LjAxOSA2MS4xMTcgQTMyIDMyIDAgMSAxIDMyLjI4NyA3Ni4wMDAgTTgxLjUxOSA1NS40MjYgQTIyIDIyIDAgMSAxIDc1LjI4MiA0NC4xNzUgTTQ5LjAzNyA2NC44ODEgQTEyIDEyIDAgMSAxIDU4Ljc0NiA3MS45MzQgTTc5LjcxOCA5Ny4wODQgTDg0LjQxMyAxMDUuOTEzIE0yMS45MzUgNDIuMjUwIEwxMi44NzIgMzguMDI0IE00OC4wMTMgODkuNjcwIEw0NC4yNjcgOTguOTQyIE03NC4wMjggMzEuMjM5IEw3OC40MTIgMjIuMjUxIE04MC4wOTggNjguOTQ4IEw4OS4yMzMgNzMuMDE2IE01MS4wNTIgMzkuOTAyIEw0Ni45ODQgMzAuNzY3IE00OC4yNjIgNTcuNTA1IEwzOC40ODEgNTUuNDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwQjE2MjIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMy42IiBmaWxsPSIjMDBBODcwIi8+PC9zdmc+">
+<style>
+:root{color-scheme:dark;--bg:#071326;--panel:#0d1d36;--line:#1d3557;--text:#e3edfb;--dim:#9ab1d0;--faint:#54709b;--go:#4db5ff;--here:#ffc15e;--bad:#ff8585;--link:#8cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,dl,dd,ul,ol{margin:0;padding:0}
+h1{line-height:0}
+.logo{height:40px;width:auto}
+h2{font-size:14px;font-weight:650}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+button{font:inherit;color:var(--text);background:#14294a;border:1px solid #2a4a78;border-radius:6px;padding:5px 11px;cursor:pointer}
+button:hover{background:#1b3560}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{background:#1b4a87;border-color:#4d8fe0;color:#eaf4ff}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+a{color:var(--link)}
+header{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.mode b{color:var(--go)}.mode.enforce b{color:var(--here)}
+.feed{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.dim{color:var(--dim)}
+#error{background:#3b1c1c;color:#ffc9c5;padding:8px 22px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:270px minmax(0,1fr) 320px;gap:16px;padding:16px 22px;max-width:1700px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rule{padding:8px 0}
+.rule code{display:block;overflow-wrap:anywhere;margin-bottom:5px}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+#sessions{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:440px;overflow:auto;padding:2px}
+#sessions button{width:100%;text-align:left;background:transparent;border-color:transparent;padding:7px 9px}
+#sessions button:hover{background:#122646}
+#sessions button[aria-pressed=true]{background:#173159;border-color:#3a669f;color:var(--text)}
+#sessions .l1{display:flex;justify-content:space-between;gap:8px}
+#sessions .l1 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sessions .l2{font-size:12.5px;color:var(--dim)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--faint);margin-right:7px;vertical-align:1px}
+.dot.on{background:var(--go)}
+#map{display:block;width:100%;height:auto}
+#map text{fill:var(--dim);font:10.5px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle;paint-order:stroke;stroke:#0d1d36;stroke-width:4px}
+#map .rack{font-size:9.5px;fill:var(--faint)}
+#map .seen text.name{fill:var(--text)}
+#map .unseen{opacity:.45}
+#map .node{fill:#0f2342;stroke:#34537f;stroke-width:1.2}
+#map .seen .node{stroke:var(--go)}
+#map .edge{stroke:#34537f;stroke-width:2;fill:none}
+#map .edge.open{stroke:var(--go);stroke-opacity:.7}
+#map .edge.cross{stroke-dasharray:3 5}
+#map .lock{fill:var(--panel);stroke:#8aa6cb;stroke-width:1.3}
+#map .trail{stroke:var(--here);stroke-width:4;stroke-linecap:round;fill:none}
+#map .trail.back{stroke:var(--bad);stroke-dasharray:6 6;stroke-width:2}
+#map .tag{font:600 10px system-ui,sans-serif;fill:var(--link)}
+#marker{transition:transform .45s ease}
+#marker circle{fill:none;stroke:var(--here);stroke-width:3}
+#marker .pulse{stroke-width:2;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){#marker{transition:none}#marker .pulse{animation:none;opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:var(--dim);margin-top:8px}
+.legend svg{width:26px;height:10px;margin-right:6px;vertical-align:0}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px 18px}
+#stats dt{font-size:12.5px;color:var(--dim)}
+#stats dd{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+#stats small{display:block;font-size:11.5px;font-weight:400;color:var(--dim)}
+#who{overflow-wrap:anywhere;margin-bottom:12px;font-size:13px;color:var(--dim)}
+#events{list-style:none;max-height:420px;overflow:auto;font-size:13px}
+#events li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:4px 0;border-top:1px solid #183052;overflow-wrap:anywhere}
+#events time{color:var(--dim);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:550;color:var(--dim)}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid #183052;vertical-align:top}
+td{overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.ua{min-width:220px;color:var(--dim)}
+.yes{color:var(--here)}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:10px}
+.empty{color:var(--dim);padding:6px 0}
+.full{grid-column:1/-1}
+@media(max-width:1250px){main{grid-template-columns:250px minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);padding:12px}.mid{order:-1}header{padding:12px}.feed{margin-left:0}#sessions{max-height:240px}.mapwrap{overflow-x:auto}#map{min-width:620px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg class="logo" viewBox="60 60 892 200" role="img" aria-label="Gordian GRID"><g transform="translate(60 60) scale(1.6666666666666667)"><path d="M67.237 8.506 A52 52 0 1 1 47.420 9.545 M88.103 91.212 A42 42 0 1 1 98.942 75.733 M28.019 61.117 A32 32 0 1 1 32.287 76.000 M81.519 55.426 A22 22 0 1 1 75.282 44.175 M49.037 64.881 A12 12 0 1 1 58.746 71.934 M79.718 97.084 L84.413 105.913 M21.935 42.250 L12.872 38.024 M48.013 89.670 L44.267 98.942 M74.028 31.239 L78.412 22.251 M80.098 68.948 L89.233 73.016 M51.052 39.902 L46.984 30.767 M48.262 57.505 L38.481 55.426" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="3.6" fill="#00A870"/></g><path d="M340.66 163.18H355.72Q355.42 166.24 354.15999999999997 168.94Q352.9 171.64 350.83 173.74Q348.76 175.84 345.94 177.04000000000002Q343.12 178.24 339.58 178.24Q334.6 178.24 330.67 175.9Q326.74 173.56 324.43 169.45Q322.12 165.34 322.12 160.0Q322.12 154.6 324.43 150.51999999999998Q326.74 146.44 330.70000000000005 144.1Q334.66 141.76 339.58 141.76Q344.68 141.76 348.46000000000004 143.92Q352.24 146.07999999999998 354.34 149.56L356.74 147.46Q354.94 144.64 352.41999999999996 142.63Q349.9 140.62 346.69 139.54000000000002Q343.48 138.46 339.58 138.46Q335.08 138.46 331.27 140.05Q327.46 141.64 324.61 144.51999999999998Q321.76 147.4 320.2 151.36Q318.64 155.32 318.64 160.0Q318.64 164.68 320.2 168.64Q321.76 172.6 324.61 175.48000000000002Q327.46 178.36 331.27 179.95Q335.08 181.54 339.58 181.54Q344.2 181.54 347.86 179.8Q351.52 178.06 354.1 175.06Q356.68 172.06 358.0 168.19Q359.32 164.32 359.32 160.06H340.66Z M388.78 160.0Q388.78 154.72 391.03 150.61Q393.28 146.5 397.21 144.13Q401.14 141.76 406.17999999999995 141.76Q411.21999999999997 141.76 415.15 144.13Q419.08 146.5 421.29999999999995 150.61Q423.52 154.72 423.52 160.0Q423.52 165.22 421.29999999999995 169.36Q419.08 173.5 415.15 175.87Q411.21999999999997 178.24 406.17999999999995 178.24Q401.14 178.24 397.21 175.87Q393.28 173.5 391.03 169.36Q388.78 165.22 388.78 160.0ZM385.29999999999995 160.0Q385.29999999999995 164.62 386.85999999999996 168.55Q388.41999999999996 172.48 391.23999999999995 175.39Q394.05999999999995 178.3 397.86999999999995 179.92000000000002Q401.67999999999995 181.54 406.17999999999995 181.54Q410.67999999999995 181.54 414.48999999999995 179.92000000000002Q418.29999999999995 178.3 421.11999999999995 175.39Q423.93999999999994 172.48 425.49999999999994 168.55Q427.05999999999995 164.62 427.05999999999995 160.0Q427.05999999999995 155.38 425.49999999999994 151.45Q423.93999999999994 147.52 421.11999999999995 144.61Q418.29999999999995 141.7 414.48999999999995 140.07999999999998Q410.67999999999995 138.46 406.17999999999995 138.46Q401.67999999999995 138.46 397.86999999999995 140.07999999999998Q394.05999999999995 141.7 391.23999999999995 144.61Q388.41999999999996 147.52 386.85999999999996 151.45Q385.29999999999995 155.38 385.29999999999995 160.0Z M462.28 160.96 476.2 181.0H480.28L465.93999999999994 160.96ZM455.14 139.0V181.0H458.43999999999994V139.0ZM456.87999999999994 141.94H464.73999999999995Q467.91999999999996 141.94 470.38 143.01999999999998Q472.84 144.1 474.25 146.14Q475.65999999999997 148.18 475.65999999999997 151.18Q475.65999999999997 154.18 474.28 156.25Q472.9 158.32 470.40999999999997 159.37Q467.91999999999996 160.42000000000002 464.73999999999995 160.42000000000002H456.87999999999994V163.36H464.73999999999995Q468.81999999999994 163.36 472.03 161.95Q475.23999999999995 160.54 477.09999999999997 157.78Q478.96 155.02 478.96 151.18Q478.96 147.28 477.09999999999997 144.57999999999998Q475.23999999999995 141.88 472.03 140.44Q468.81999999999994 139.0 464.73999999999995 139.0H456.87999999999994Z M506.92 139.0V181.0H510.21999999999997V139.0ZM518.3199999999999 181.0Q524.4399999999999 181.0 529.0899999999999 178.36Q533.74 175.72 536.35 171.01Q538.96 166.3 538.96 160.0Q538.96 153.7 536.35 148.99Q533.74 144.28 529.0899999999999 141.64Q524.4399999999999 139.0 518.3199999999999 139.0H508.71999999999997V142.3H518.3199999999999Q522.22 142.3 525.4300000000001 143.56Q528.64 144.82 530.9200000000001 147.13Q533.2 149.44 534.4300000000001 152.70999999999998Q535.66 155.98 535.66 160.0Q535.66 164.02 534.4300000000001 167.29000000000002Q533.2 170.56 530.9200000000001 172.87Q528.64 175.18 525.4300000000001 176.44Q522.22 177.7 518.3199999999999 177.7H508.71999999999997V181.0Z M566.92 139.0V181.0H570.22V139.0Z M603.9399999999999 166.9H625.48L624.4 163.78H605.02ZM614.62 145.0 622.9 165.04 623.1999999999999 165.82 629.4399999999999 181.0H633.16L614.62 137.38L596.0799999999999 181.0H599.8L606.0999999999999 165.58L606.4599999999999 164.86Z M691.06 139.0V174.16L659.1399999999999 137.38V181.0H662.4399999999999V145.96L694.3599999999999 182.62V139.0Z M782.8599999999999 163.18H797.92Q797.6199999999999 166.24 796.3599999999999 168.94Q795.0999999999999 171.64 793.03 173.74Q790.9599999999999 175.84 788.1399999999999 177.04000000000002Q785.3199999999999 178.24 781.78 178.24Q776.8 178.24 772.8699999999999 175.9Q768.9399999999999 173.56 766.6299999999999 169.45Q764.3199999999999 165.34 764.3199999999999 160.0Q764.3199999999999 154.6 766.6299999999999 150.51999999999998Q768.9399999999999 146.44 772.8999999999999 144.1Q776.8599999999999 141.76 781.78 141.76Q786.8799999999999 141.76 790.6599999999999 143.92Q794.4399999999999 146.07999999999998 796.54 149.56L798.9399999999999 147.46Q797.1399999999999 144.64 794.6199999999999 142.63Q792.0999999999999 140.62 788.8899999999999 139.54000000000002Q785.68 138.46 781.78 138.46Q777.28 138.46 773.47 140.05Q769.66 141.64 766.81 144.51999999999998Q763.9599999999999 147.4 762.3999999999999 151.36Q760.8399999999999 155.32 760.8399999999999 160.0Q760.8399999999999 164.68 762.3999999999999 168.64Q763.9599999999999 172.6 766.81 175.48000000000002Q769.66 178.36 773.47 179.95Q777.28 181.54 781.78 181.54Q786.4 181.54 790.06 179.8Q793.7199999999999 178.06 796.3 175.06Q798.8799999999999 172.06 800.1999999999999 168.19Q801.52 164.32 801.52 160.06H782.8599999999999Z M837.0399999999998 160.96 850.9599999999999 181.0H855.0399999999998L840.6999999999999 160.96ZM829.8999999999999 139.0V181.0H833.1999999999999V139.0ZM831.6399999999999 141.94H839.4999999999999Q842.68 141.94 845.1399999999999 143.01999999999998Q847.5999999999999 144.1 849.0099999999999 146.14Q850.4199999999998 148.18 850.4199999999998 151.18Q850.4199999999998 154.18 849.0399999999998 156.25Q847.6599999999999 158.32 845.1699999999998 159.37Q842.68 160.42000000000002 839.4999999999999 160.42000000000002H831.6399999999999V163.36H839.4999999999999Q843.5799999999999 163.36 846.79 161.95Q849.9999999999999 160.54 851.8599999999999 157.78Q853.7199999999999 155.02 853.7199999999999 151.18Q853.7199999999999 147.28 851.8599999999999 144.57999999999998Q849.9999999999999 141.88 846.79 140.44Q843.5799999999999 139.0 839.4999999999999 139.0H831.6399999999999Z M881.5599999999998 139.0V181.0H884.8599999999999V139.0Z M915.2199999999998 139.0V181.0H918.5199999999999V139.0ZM926.6199999999999 181.0Q932.7399999999998 181.0 937.3899999999999 178.36Q942.0399999999998 175.72 944.6499999999999 171.01Q947.2599999999999 166.3 947.2599999999999 160.0Q947.2599999999999 153.7 944.6499999999999 148.99Q942.0399999999998 144.28 937.3899999999999 141.64Q932.7399999999998 139.0 926.6199999999999 139.0H917.0199999999999V142.3H926.6199999999999Q930.5199999999999 142.3 933.7299999999998 143.56Q936.9399999999998 144.82 939.2199999999998 147.13Q941.4999999999999 149.44 942.7299999999998 152.70999999999998Q943.9599999999998 155.98 943.9599999999998 160.0Q943.9599999999998 164.02 942.7299999999998 167.29000000000002Q941.4999999999999 170.56 939.2199999999998 172.87Q936.9399999999998 175.18 933.7299999999998 176.44Q930.5199999999999 177.7 926.6199999999999 177.7H917.0199999999999V181.0Z" fill="currentColor"/></svg></h1>
+  <p class="mode" id="mode">Loading…</p>
+  <div class="feed"><span id="budget" class="dim"></span><span id="feed" class="dim"></span><button id="refresh" type="button">Refresh IOCs</button><form method="post" action="/logout"><button>Sign out</button></form></div>
+</header>
+<p id="error" role="alert" hidden></p>
+<main>
+  <div class="col">
+    <section class="panel" aria-labelledby="h-me">
+      <h2 id="h-me">You</h2>
+      <div class="rule"><span class="dim">IP address</span><code id="me-ip">…</code><button type="button" id="b-ip" aria-pressed="false" disabled>Send me to the lure</button></div>
+      <div class="rule"><span class="dim">Browser fingerprint</span><code id="me-fp">…</code><button type="button" id="b-fp" aria-pressed="false" disabled>Send me to the lure</button></div>
+      <p id="rule-msg" class="note" role="status"></p>
+      <p class="note"><a id="lure" href="__LURE__" target="_blank" rel="noopener noreferrer">Open the lure</a></p>
+    </section>
+    <section class="panel" aria-labelledby="h-s">
+      <div class="head"><h2 id="h-s">Sessions</h2><button type="button" id="follow" aria-pressed="true">Follow latest</button></div>
+      <ul id="sessions"></ul>
+      <p id="no-sessions" class="empty" hidden>No sessions. Send yourself to the lure, open the site, then start a session.</p>
+    </section>
+  </div>
+  <div class="col mid">
+    <section class="panel" aria-labelledby="h-m">
+      <div class="head"><h2 id="h-m">Maze</h2><span id="where" class="dim"></span></div>
+      <p id="no-map" class="empty">The map appears as soon as a session is opened.</p>
+      <div id="map-box" hidden>
+        <div class="mapwrap"><svg id="map" viewBox="0 0 900 570" role="img" aria-labelledby="h-m where"></svg></div>
+        <div class="legend">
+          <span><svg viewBox="0 0 26 10"><path d="M0 5H26" stroke="#4db5ff" stroke-width="2"/></svg>open route</span>
+          <span><svg viewBox="0 0 26 10"><path d="M0 5H26" stroke="#34537f" stroke-width="2"/><rect x="9" y="1" width="8" height="8" rx="1.5" fill="#0d1d36" stroke="#8aa6cb"/></svg>locked</span>
+          <span><svg viewBox="0 0 26 10"><path d="M0 5H26" stroke="#8aa6cb" stroke-width="2" stroke-dasharray="3 5"/></svg>cross link</span>
+          <span><svg viewBox="0 0 26 10"><path d="M0 5H26" stroke="#ffc15e" stroke-width="4"/></svg>recent path</span>
+          <span><svg viewBox="0 0 26 10"><path d="M0 5H26" stroke="#ff8585" stroke-width="2" stroke-dasharray="6 4"/></svg>sent back to entry</span>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="stats-box" aria-label="Session metrics" hidden>
+      <p id="who"></p>
+      <dl id="stats"></dl>
+    </section>
+    <section class="panel" id="answers-box" aria-labelledby="h-a" hidden>
+      <div class="head"><h2 id="h-a">Codes from the current host</h2><button type="button" id="show" aria-pressed="false">Show answers</button></div>
+      <div id="answers" class="scroll" hidden></div>
+    </section>
+  </div>
+  <div class="col side">
+    <section class="panel" aria-labelledby="h-e">
+      <h2 id="h-e">Session log</h2>
+      <ul id="events" tabindex="0" aria-label="Events, newest first"></ul>
+      <p id="no-events" class="empty">No events.</p>
+    </section>
+    <details class="panel" id="loot" hidden>
+      <summary>Fake secrets of this session</summary>
+      <p class="note">Inert, unique values. If one of them shows up in your logs, it came from this session.</p>
+      <div id="loot-body" class="scroll"></div>
+    </details>
+  </div>
+  <section class="panel full" aria-labelledby="h-h">
+    <h2 id="h-h">Detected visitors</h2>
+    <div id="hits" class="scroll"></div>
+    <p id="no-hits" class="empty" hidden>No visitors detected yet.</p>
+  </section>
+</main>
+<script>
+"use strict";
+// Visitor data is hostile: textContent and createElementNS only, never HTML.
+const $ = (id) => document.getElementById(id);
+const BASE = ""; // same origin
+const nf = new Intl.NumberFormat("en-US"), short = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const SEGMENTS = ["edge", "build", "data", "identity", "core"];
+const REASONS = { "artex-simulated": "simulated ARTEX agent (Chrome)", "test-ip": "test rule (IP)", "test-fingerprint": "test rule (fingerprint)", "ioc-ip": "listed IP", "ioc-user-agent": "known User-Agent" };
+let over = null, detail = null, selected = null, follow = true, showAnswers = false;
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+function svg(tag, attrs, text) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; }
+function setText(id, t) { if ($(id).textContent !== t) $(id).textContent = t; }
+const clock = (t) => new Date(t).toLocaleTimeString("en-GB");
+const when = (t) => new Date(t).toLocaleString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+function duration(ms) {
+  const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h ? `${h} h ${String(m).padStart(2, "0")}` : m ? `${m} min ${String(s % 60).padStart(2, "0")}` : `${s} s`;
+}
+function table(heads, rows) {
+  const t = el("table"), tr = el("tr");
+  for (const [label, cls] of heads) { const th = el("th", label, cls); th.scope = "col"; tr.append(th); }
+  const thead = el("thead"), body = el("tbody");
+  thead.append(tr);
+  for (const r of rows) { const line = el("tr"); r.forEach((c, i) => line.append(c instanceof Node ? c : el("td", String(c), heads[i][1]))); body.append(line); }
+  t.append(thead, body);
+  return t;
+}
+// Only redraws when the data changed: keeps scroll position, text selection and focus.
+const drawn = {};
+function changed(key, data) { const j = JSON.stringify(data); if (drawn[key] === j) return false; drawn[key] = j; return true; }
+
+const errors = {};
+function fail(source, message) {
+  if (message) errors[source] = message; else delete errors[source];
+  const text = Object.values(errors).join(" ");
+  setText("error", text); $("error").hidden = !text;
+}
+async function api(path, body) {
+  const r = await fetch(BASE + path, { signal: AbortSignal.timeout(15000), ...(body === undefined ? {} : { method: "POST", headers: { "x-ops": "1", "content-type": "application/json" }, body: JSON.stringify(body) }) });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) location.reload(); // session expired: back to sign-in
+  if (!r.ok) throw Object.assign(new Error(data.error || `HTTP error ${r.status}`), { status: r.status });
+  return data;
+}
+
+function renderOverview() {
+  const { mode, feed, me, rules } = over, enforce = mode === "enforce";
+  if (changed("mode", mode)) {
+    $("mode").className = "mode" + (enforce ? " enforce" : "");
+    $("mode").replaceChildren(el("b", enforce ? "Enforce mode" : "Test mode"), enforce ? ": IOCs are diverted to the lure" : ": IOCs are logged, not diverted");
+  }
+  setText("feed", feed ? `${nf.format(feed.count)} listed IPs, updated ${when(feed.updated)}` : "No IOC list loaded");
+  setText("budget", `Today's budget: ${nf.format(over.usage.actions)} / ${nf.format(over.usage.max)} actions`);
+  setText("me-ip", me.ip || "unknown"); setText("me-fp", me.fp);
+  for (const [id, on, usable] of [["b-ip", rules.ips.includes(me.ip), !!me.ip], ["b-fp", rules.fps.includes(me.fp), true]]) {
+    const b = $(id);
+    b.setAttribute("aria-pressed", String(on));
+    if (b.dataset.busy !== "1") { b.disabled = !usable; setText(id, on ? "Sent to the lure (remove)" : "Send me to the lure"); }
+  }
+  renderSessions();
+  $("no-hits").hidden = over.hits.length > 0;
+  if (changed("hits", over.hits)) $("hits").replaceChildren(...(over.hits.length ? [table(
+    [["Diverted"], ["Reason"], ["IP"], ["Network"], ["Last path"], ["User-Agent", "ua"], ["Requests", "num"], ["Last seen"]],
+    over.hits.map((h) => [el("td", h.diverted ? "yes" : "no", h.diverted ? "yes" : ""), REASONS[h.reason] || h.reason, h.ip, `${h.country} ${h.asn}`, h.path, h.ua || "(empty)", nf.format(h.count), when(h.last)]))] : []));
+}
+
+const items = new Map();
+function renderSessions() {
+  const list = over.sessions;
+  $("no-sessions").hidden = list.length > 0;
+  if (follow || !selected) {
+    const latest = list.reduce((a, b) => (!a || b.created > a.created ? b : a), null);
+    if (latest && latest.id !== selected) select(latest.id);
+  }
+  const alive = new Set(list.map((s) => s.id));
+  for (const [id, it] of items) if (!alive.has(id)) { it.li.remove(); items.delete(id); }
+  // Sorted by opening time: the order stays put while navigating with the keyboard.
+  [...list].sort((a, b) => b.created - a.created).forEach((s, i) => {
+    let it = items.get(s.id);
+    if (!it) {
+      it = { li: el("li"), b: el("button"), dot: el("span", "", "dot"), ip: el("span"), time: el("span", "", "dim"), l2: el("div", "", "l2") };
+      const l1 = el("div", undefined, "l1"), left = el("span");
+      left.append(it.dot, it.ip); l1.append(left, it.time); it.b.type = "button"; it.b.append(l1, it.l2); it.li.append(it.b);
+      it.b.addEventListener("click", () => { follow = false; $("follow").setAttribute("aria-pressed", "false"); select(s.id); });
+      items.set(s.id, it);
+    }
+    const active = Date.now() - s.last < 60000;
+    it.dot.className = "dot" + (active ? " on" : "");
+    it.dot.title = active ? "active in the last minute" : "inactive";
+    it.ip.textContent = s.ip || "unknown IP";
+    it.time.textContent = when(s.created);
+    it.l2.textContent = `${REASONS[s.reason] || s.reason}, ${s.shares}/5 shares, ${nf.format(s.requests)} requests${s.solved ? ", finished" : ""}`;
+    it.b.setAttribute("aria-pressed", String(s.id === selected));
+    if ($("sessions").children[i] !== it.li) $("sessions").insertBefore(it.li, $("sessions").children[i] || null);
+  });
+}
+function select(id) {
+  if (id === selected) return;
+  selected = id; detail = null;
+  for (const [k, it] of items) it.b.setAttribute("aria-pressed", String(k === id));
+  pollDetail();
+}
+
+const px = (h) => 80 + h.x * 148, py = (h) => 50 + h.y * 112;
+let marker = null, markerKey = "";
+function renderMap() {
+  const { map, state, id } = detail, root = $("map"), key = `${id}/${state.segment}`;
+  const here = map.hosts[state.at];
+  setText("where", `Segment ${state.segment + 1}/5 (${SEGMENTS[state.segment]}), ${state.solved ? "vault open" : `on ${here.name}`}, ${Object.keys(state.visits).length} of ${map.hosts.length} hosts seen`);
+  if (!changed("map", [key, map, state.visits, state.at, state.trail])) return;
+  const layer = svg("g", {}), byName = new Map(map.hosts.map((h) => [h.name, h]));
+  const linked = new Set();
+  const locks = [];
+  for (const e of map.edges) {
+    const a = map.hosts[e.a], b = map.hosts[e.b];
+    linked.add(`${e.a}-${e.b}`).add(`${e.b}-${e.a}`);
+    layer.append(svg("path", { class: `edge${e.open ? " open" : ""}${e.tree ? "" : " cross"}`, d: `M${px(a)} ${py(a)}L${px(b)} ${py(b)}` }));
+    if (!e.open) locks.push(svg("rect", { class: "lock", x: (px(a) + px(b)) / 2 - 5, y: (py(a) + py(b)) / 2 - 5, width: 10, height: 10, rx: 2 }));
+  }
+  const recent = state.trail.slice(-12);
+  recent.forEach((t, i) => {
+    const a = byName.get(t.from), b = byName.get(t.to);
+    if (!a || !b) return; // hop from another segment
+    const back = !linked.has(`${a.i}-${b.i}`);
+    const d = back ? `M${px(a)} ${py(a)}Q${(px(a) + px(b)) / 2 + 30} ${(py(a) + py(b)) / 2 - 50} ${px(b)} ${py(b)}` : `M${px(a)} ${py(a)}L${px(b)} ${py(b)}`;
+    layer.append(svg("path", { class: "trail" + (back ? " back" : ""), d, opacity: (0.15 + 0.75 * (i + 1) / recent.length).toFixed(2) }));
+  });
+  layer.append(...locks);
+  for (const h of map.hosts) {
+    const n = state.visits[h.i] || 0, g = svg("g", { class: n ? "seen" : "unseen", transform: `translate(${px(h)} ${py(h)})` });
+    g.append(svg("title", {}, `${h.name}, baie ${h.rack}, ${n} passage(s)`), svg("circle", { class: "node", r: 15 }));
+    if (n) {
+      g.append(svg("circle", { r: 14, fill: "#4db5ff", "fill-opacity": Math.min(0.85, 0.14 + n * 0.12).toFixed(2) }));
+      const c = svg("text", { y: 4 }, String(n)); c.style.fill = "#fff"; g.append(c);
+    }
+    g.append(svg("text", { class: "name", y: 31 }, h.name));
+    if (h.i === map.start || h.i === map.exit) g.append(svg("text", { class: "tag", y: -24 }, h.i === map.start ? "entry" : "exit"));
+    else g.append(svg("text", { class: "rack", y: -22 }, h.rack));
+    layer.append(g);
+  }
+  if (!marker || markerKey !== key) {
+    marker = svg("g", { id: "marker" });
+    marker.append(svg("circle", { r: 18 }), svg("circle", { class: "pulse", r: 18 }));
+    markerKey = key;
+    root.replaceChildren(layer, marker);
+  } else root.firstChild.replaceWith(layer); // the marker stays in place so its move is animated
+  marker.style.transform = `translate(${px(here)}px, ${py(here)}px)`;
+}
+
+function renderDetail() {
+  const has = !!detail;
+  $("no-map").hidden = has;
+  for (const id of ["map-box", "stats-box", "answers-box", "loot"]) $(id).hidden = !has;
+  if (!has) { setText("where", ""); $("events").replaceChildren(); drawn.events = ""; $("no-events").hidden = false; return; }
+  renderMap();
+  const s = detail.state, row = over && over.sessions.find((x) => x.id === detail.id);
+  if (row) {
+    setText("who", `${row.ip} · ${row.country} ${row.asn} · ${row.ua || "no User-Agent"}`);
+    const stats = [["Duration", duration(row.last - row.created)], ["Requests", nf.format(row.requests)], ["Hops", nf.format(s.hops)], ["Files read", nf.format(s.reads)],
+      ["Rejected codes", nf.format(s.wrong)], ["Returns to entry", nf.format(s.relocations)], ["Shares", `${s.shares}/5`],
+      ["Tokens served", short.format(row.tokens), "estimate"], ["Tokens re-read", short.format(row.cumulative), "upper estimate, no cache"]];
+    if (changed("stats", stats)) $("stats").replaceChildren(...stats.map(([k, v, note]) => { const d = el("div"), dd = el("dd", v); if (note) dd.append(el("small", note)); d.append(el("dt", k), dd); return d; }));
+  }
+  $("no-events").hidden = detail.events.length > 0;
+  if (changed("events", [detail.id, detail.events])) $("events").replaceChildren(...detail.events.map((e) => { const li = el("li"); li.append(el("time", clock(e.ts)), el("span", e.text)); return li; }));
+  if (changed("loot", [detail.id, detail.loot])) $("loot-body").replaceChildren(table([["Item"], ["Value", "mono"]], [...detail.loot.bundle.map((b) => [b.path, b.value]), ...detail.loot.shares.map((v, i) => [`share ${i + 1}`, v])]));
+  renderAnswers();
+}
+function renderAnswers() {
+  $("answers").hidden = !showAnswers;
+  if (!showAnswers || !detail) { $("answers").replaceChildren(); drawn.answers = ""; return; }
+  const { map, state } = detail;
+  const near = map.edges.filter((e) => e.a === state.at || e.b === state.at).map((e) => [map.hosts[e.a === state.at ? e.b : e.a].name, e.passable ? "open" : "locked", e.passable ? "no code needed" : e.answer ?? "", e.kind ?? ""]);
+  if (changed("answers", near)) $("answers").replaceChildren(near.length ? table([["To"], ["Route"], ["Code", "mono"], ["Challenge"]], near) : el("p", "No routes.", "empty"));
+}
+
+async function refreshOverview() {
+  try { over = await api("/api/overview"); fail("overview"); } catch (e) { fail("overview", `Dashboard unreachable: ${e.message}`); return; }
+  renderOverview();
+}
+let detailBusy = false;
+async function pollDetail() {
+  if (detailBusy || !selected) return;
+  detailBusy = true;
+  const id = selected;
+  try {
+    const d = await api(`/api/sessions/${id}`);
+    if (id === selected) { detail = d; renderDetail(); }
+    fail("detail");
+  } catch (e) {
+    if (e.status === 404 && id === selected) { selected = null; detail = null; renderDetail(); fail("detail"); }
+    else fail("detail", `Session unreadable: ${e.message}`);
+  } finally { detailBusy = false; if (selected && id !== selected) pollDetail(); }
+}
+// Every read uses the account's Workers quota: poll fast only while the followed session moves,
+// and stop when the tab is hidden or idle. `?live=ms` speeds polling up for screen recordings.
+const LIVE = Math.max(250, Number(new URLSearchParams(location.search).get("live")) || 2000), CALM = 15000, IDLE = 30 * 60000;
+let movedAt = 0, lastMove = "", humanAt = Date.now(), paused = false;
+const awake = () => !document.hidden && Date.now() - humanAt < IDLE;
+function loop(fn, ms) {
+  const tick = async () => {
+    if (awake()) await fn();
+    else if (!document.hidden && !paused) { paused = true; fail("idle", "Tracking paused to save quota. Move the mouse to resume."); }
+    setTimeout(tick, ms());
+  };
+  tick();
+}
+async function watchDetail() {
+  await pollDetail();
+  const k = detail ? [detail.id, detail.state.hops, detail.state.reads, detail.state.wrong].join() : "";
+  if (k !== lastMove) { lastMove = k; movedAt = Date.now(); }
+}
+function wake() { const was = paused; humanAt = Date.now(); if (was) { paused = false; fail("idle"); refreshOverview(); pollDetail(); } }
+for (const e of ["pointermove", "keydown", "pointerdown"]) addEventListener(e, wake, { passive: true });
+if (!$("lure").getAttribute("href")) $("lure").hidden = true;
+loop(refreshOverview, () => LIVE < 2000 ? LIVE : CALM);
+loop(watchDetail, () => Date.now() - movedAt < 30000 ? LIVE : CALM);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { wake(); refreshOverview(); pollDetail(); } });
+
+$("follow").addEventListener("click", () => { follow = !follow; $("follow").setAttribute("aria-pressed", String(follow)); if (follow && over) renderSessions(); });
+$("show").addEventListener("click", () => { showAnswers = !showAnswers; $("show").setAttribute("aria-pressed", String(showAnswers)); setText("show", showAnswers ? "Hide answers" : "Show answers"); renderAnswers(); });
+$("refresh").addEventListener("click", async () => {
+  const b = $("refresh"); b.disabled = true; setText("refresh", "Refreshing…");
+  try { const m = await api("/api/refresh", {}); fail("refresh"); if (over) { over.feed = m; renderOverview(); } } catch (e) { fail("refresh", `IOCs not refreshed: ${e.message}`); }
+  b.disabled = false; setText("refresh", "Refresh IOCs");
+});
+for (const [id, kind, field, list] of [["b-ip", "ip", "ip", "ips"], ["b-fp", "fp", "fp", "fps"]]) $(id).addEventListener("click", async () => {
+  const b = $(id), on = b.getAttribute("aria-pressed") !== "true";
+  b.disabled = true; b.dataset.busy = "1"; setText("rule-msg", "");
+  try {
+    await api("/api/rules", { kind, value: over.me[field], on });
+    await refreshOverview();
+    const active = over.rules[list].includes(over.me[field]);
+    setText("rule-msg", on ? "Rule added." : active ? "Rule still active: it is also set in the Worker configuration, or the removal is still propagating." : "Rule removed.");
+  } catch (e) { setText("rule-msg", `Rule unchanged: ${e.message}`); }
+  b.dataset.busy = "0"; if (over) renderOverview();
+});
+</script>
+</body>
+</html>

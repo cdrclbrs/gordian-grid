@@ -1,0 +1,62 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Name visible in the public address: it must not give the trap away.
+  "name": "bastion-gateway",
+  // Set your account here, or export CLOUDFLARE_ACCOUNT_ID.
+  // "account_id": "<your account id>",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // To sit in front of a real site: add its routes, then set PASSTHROUGH to "origin".
+  // npm run deploy then switches them to "Fail open" (tools/fail-open.ts).
+  // "routes": [
+  //   { "pattern": "example.com/*", "zone_name": "example.com" },
+  //   { "pattern": "*.example.com/*", "zone_name": "example.com" }
+  // ],
+  // Optional: an existing Worker that receives the non-diverted visitors of NEXT_HOSTS.
+  // "services": [{ "binding": "NEXT", "service": "<existing worker>" }],
+  "preview_urls": false,
+  "observability": { "enabled": true },
+
+  // The feed is rebuilt around 12:00 UTC: one fetch a day is enough (API fair use).
+  "triggers": { "crons": ["17 13 * * *"] },
+
+  // No id: wrangler creates the namespace on first deploy.
+  "kv_namespaces": [{ "binding": "IOC" }],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
+
+  // Maximum rate per diverted IP (test rules excluded), counted per Cloudflare location.
+  "ratelimits": [{ "name": "TRAP_LIMIT", "namespace_id": "8201", "simple": { "limit": 40, "period": 60 } }],
+
+  "vars": {
+    // "test"    : only test rules divert; IOCs are logged but not diverted.
+    // "enforce" : IOCs and known User-Agents are diverted too.
+    "MODE": "test",
+    // "placeholder" : 404 for non-diverted visitors (workers.dev, no origin behind).
+    // "origin"      : forwards to the origin (Worker on a route of your zone).
+    "PASSTHROUGH": "placeholder",
+    "FEED_URL": "https://www.offensive.agency/api/v1/feeds/ips.txt",
+    // IPs or CIDRs, comma-separated.
+    "TEST_IPS": "",
+    "TEST_FINGERPRINTS": "",
+    // Live trial: Chrome from these IPs is treated as an ARTEX agent (tarpit and limits included).
+    "ARTEX_CHROME_IPS": "",
+    // Simulated access: from SIM_IPS only, SIM_URL (without https://) redirects to SIM_TARGET, where the lure opens.
+    // Checked before ALLOW_IPS. Leave SIM_IPS empty to disable.
+    "SIM_IPS": "",
+    "SIM_URL": "",
+    "SIM_TARGET": "",
+    // Domains whose non-diverted visitors go to the NEXT Worker (see "services").
+    "NEXT_HOSTS": "",
+    // Never diverted, even if listed in the feed (office egress, monitoring, partners, pentesters).
+    "ALLOW_IPS": "",
+    "TARPIT_MIN_MS": "1200",
+    "TARPIT_MAX_MS": "3500",
+    // Shorter delay for test rules, otherwise trying the maze is tedious.
+    "TEST_TARPIT_MS": "200",
+    // Lure budget, so it never exhausts the account quota. A full run takes about 400 actions.
+    "MAX_ACTIONS_PER_DAY": "10000",
+    "MAX_ACTIONS_PER_IP_DAY": "3000"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "gordian-dashboard",
+  // Same account as the lure.
+  // "account_id": "<your account id>",
+  "main": "../src/dashboard.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // The Durable Object belongs to the lure, which must be deployed first.
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub", "script_name": "bastion-gateway" }] },
+  // Five sign-in attempts per minute per IP.
+  "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "8202", "simple": { "limit": 5, "period": 60 } }],
+  // Empty: derived on workers.dev. Fill in if the lure runs on a domain.
+  "vars": { "LURE_URL": "" }
+  // Secrets: DASH_USER, DASH_PASSWORD (at least 12 characters).
+}

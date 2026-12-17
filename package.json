@@ -1,0 +1,21 @@
+{
+  "name": "gordian-grid",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --test-scheduled & wrangler dev -c dashboard/wrangler.jsonc --port 8788 --inspector-port 9230; wait",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "simulate": "node tools/simulate.ts",
+    "deploy": "wrangler deploy && node tools/fail-open.ts && wrangler deploy -c dashboard/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "katex": "^0.19.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.174.0"
+  }
+}
